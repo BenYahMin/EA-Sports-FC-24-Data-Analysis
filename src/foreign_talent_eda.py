@@ -21,7 +21,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-filepath = r"C:\Users\benja\Documents\Main\EA Sports FC 24\Datasets\male_players.csv"
+filepath = r"EA Sports FC 24\data\male_players.csv"
 df_male = pd.read_csv(filepath, low_memory = False)
 df_foreign = df_male[df_male['league_name'].isin(league_to_country.keys())].copy()
 df_foreign['home_country'] = df_foreign['league_name'].map(league_to_country)

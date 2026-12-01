@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-filepath = r"C:\Users\benja\Documents\Main\EA Sports FC 24\Datasets\male_players.csv"
+filepath = r"EA Sports FC 24\data\male_players.csv"
 df_male = pd.read_csv(filepath, low_memory=False)
 
 # Select relevant columns for league financial analysis

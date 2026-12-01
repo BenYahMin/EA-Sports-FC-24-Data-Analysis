@@ -4,7 +4,7 @@ import seaborn as sns
 import numpy as np
 
 # Load the datasets
-female_filepath = r"C:\Users\benja\Documents\Main\EA Sports FC 24\Datasets\female_players.csv"
+female_filepath = r"EA Sports FC 24\data\female_players.csv"
 df_female = pd.read_csv(female_filepath, low_memory=False)
 
 cols_fin = ['short_name', 'age', 'overall', 'potential', 'value_eur', 'wage_eur']

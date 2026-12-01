@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Load the dataset
-filepath = r"C:\Users\benja\Documents\Main\EA Sports FC 24\Datasets\male_players.csv"
+filepath = r"EA Sports FC 24\data\male_players.csv"
 df_male = pd.read_csv(filepath, low_memory=False)
 
 # Select relevant columns
