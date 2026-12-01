@@ -7,9 +7,6 @@ import numpy as np
 female_filepath = r"C:\Users\benja\Documents\Main\EA Sports FC 24\Datasets\female_players.csv"
 df_female = pd.read_csv(female_filepath, low_memory=False)
 
-# ---------------------------------------------------------
-# 1. FINANCIAL EDA (FEMALE)
-# ---------------------------------------------------------
 cols_fin = ['short_name', 'age', 'overall', 'potential', 'value_eur', 'wage_eur']
 df_fin_f = df_female[cols_fin].dropna(subset=['value_eur', 'wage_eur']).copy()
 
@@ -38,9 +35,6 @@ plt.tight_layout()
 plt.savefig('female_financial_eda_repeated.png', dpi=300)
 plt.close()
 
-# ---------------------------------------------------------
-# 2. HIDDEN GEMS (FEMALE)
-# ---------------------------------------------------------
 # Adjusting criteria for female dataset realities (lower wages, different value scaling)
 hidden_gems_f = df_female[
     (df_female['age'] <= 21) & 
@@ -54,9 +48,6 @@ print("--- Top Female Hidden Gems ---")
 print(top_gems_f.to_string(index=False))
 print(f"\nTotal Female Hidden Gems found out of {len(df_fin_f)} players: {len(hidden_gems_f)}")
 
-# ---------------------------------------------------------
-# 3. PHYSICAL & TECHNICAL EDA (FEMALE ST vs CB)
-# ---------------------------------------------------------
 df_female['primary_position'] = df_female['player_positions'].astype(str).apply(lambda x: x.split(',')[0].strip())
 df_pos_f = df_female[df_female['primary_position'].isin(['CB', 'ST'])].copy()
 
